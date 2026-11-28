@@ -1,10 +1,11 @@
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from alembic import context
 from app.core.config import DATABASE_URL
 from app.database.base import Base
+from app.models import Client, ServiceOrder
 
 config = context.config
 
@@ -15,6 +16,11 @@ config.set_main_option(
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
+
+REGISTERED_MODELS = (
+    Client,
+    ServiceOrder,
+)
 
 target_metadata = Base.metadata
 
