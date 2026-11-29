@@ -6,6 +6,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.database.base import Base
+from app.models import (
+    ServiceOrder,
+    ServiceOrderPriority,
+    ServiceOrderStatus,
+)
 from app.repositories import ClientRepository
 from app.schemas import ClientCreate, ClientUpdate
 
@@ -40,6 +45,27 @@ def create_client(
             phone=phone,
         ),
     )
+
+
+def create_service_order(
+    session: Session,
+    *,
+    client_id: int,
+    status: ServiceOrderStatus,
+) -> ServiceOrder:
+    service_order = ServiceOrder(
+        client_id=client_id,
+        title="Troca de componente",
+        description="Substituição do componente danificado.",
+        priority=ServiceOrderPriority.MEDIUM,
+        status=status,
+    )
+
+    session.add(service_order)
+    session.commit()
+    session.refresh(service_order)
+
+    return service_order
 
 
 def test_create_and_get_client(session: Session) -> None:
@@ -83,6 +109,36 @@ def test_get_all_clients(session: Session) -> None:
         "Maria Silva",
         "Joao Souza",
     ]
+
+
+def test_has_active_service_orders(session: Session) -> None:
+    repository = ClientRepository(session)
+    client = create_client(repository)
+
+    create_service_order(
+        session,
+        client_id=client.id,
+        status=ServiceOrderStatus.OPEN,
+    )
+
+    assert repository.has_active_service_orders(
+        client.id,
+    )
+
+
+def test_completed_order_is_not_active(session: Session) -> None:
+    repository = ClientRepository(session)
+    client = create_client(repository)
+
+    create_service_order(
+        session,
+        client_id=client.id,
+        status=ServiceOrderStatus.COMPLETED,
+    )
+
+    assert not repository.has_active_service_orders(
+        client.id,
+    )
 
 
 def test_update_client(session: Session) -> None:

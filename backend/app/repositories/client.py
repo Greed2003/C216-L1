@@ -1,7 +1,11 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Client
+from app.models import (
+    Client,
+    ServiceOrder,
+    ServiceOrderStatus,
+)
 from app.schemas import ClientCreate, ClientUpdate
 
 
@@ -34,6 +38,26 @@ class ClientRepository:
         statement = select(Client).order_by(Client.id).offset(skip).limit(limit)
 
         return list(self.session.scalars(statement))
+
+    def has_active_service_orders(
+        self,
+        client_id: int,
+    ) -> bool:
+        active_statuses = [
+            ServiceOrderStatus.OPEN,
+            ServiceOrderStatus.IN_PROGRESS,
+        ]
+
+        statement = (
+            select(ServiceOrder.id)
+            .where(
+                ServiceOrder.client_id == client_id,
+                ServiceOrder.status.in_(active_statuses),
+            )
+            .limit(1)
+        )
+
+        return self.session.scalar(statement) is not None
 
     def update(
         self,
