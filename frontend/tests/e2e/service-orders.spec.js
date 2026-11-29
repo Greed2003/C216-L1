@@ -1,8 +1,6 @@
 ﻿import { expect, test } from "@playwright/test";
 
-test("executa o fluxo completo com persistência real", async ({
-  page,
-}) => {
+test("executa o fluxo completo com persistência real", async ({ page }) => {
   const suffix = Date.now();
   const clientName = `Cliente E2E ${suffix}`;
   const email = `cliente.e2e.${suffix}@example.com`;
@@ -18,9 +16,7 @@ test("executa o fluxo completo com persistência real", async ({
 
   await page.getByLabel("Nome").fill(clientName);
   await page.getByLabel("E-mail").fill(email);
-  await page
-    .getByLabel("Telefone")
-    .fill("35999999999");
+  await page.getByLabel("Telefone").fill("35999999999");
 
   await page
     .getByRole("button", {
@@ -58,17 +54,11 @@ test("executa o fluxo completo com persistência real", async ({
       label: clientName,
     });
 
-  await page
-    .getByLabel("Título")
-    .fill(serviceOrderTitle);
+  await page.getByLabel("Título").fill(serviceOrderTitle);
 
-  await page
-    .getByLabel("Descrição")
-    .fill("Ordem criada pelo teste E2E.");
+  await page.getByLabel("Descrição").fill("Ordem criada pelo teste E2E.");
 
-  await page
-    .getByLabel("Prioridade da ordem")
-    .selectOption("alta");
+  await page.getByLabel("Prioridade da ordem").selectOption("alta");
 
   await page
     .getByRole("button", {
@@ -76,12 +66,9 @@ test("executa o fluxo completo com persistência real", async ({
     })
     .click();
 
-  const serviceOrderHeading = page.getByRole(
-    "heading",
-    {
-      name: serviceOrderTitle,
-    },
-  );
+  const serviceOrderHeading = page.getByRole("heading", {
+    name: serviceOrderTitle,
+  });
 
   await expect(serviceOrderHeading).toBeVisible();
 
@@ -95,11 +82,9 @@ test("executa o fluxo completo com persistência real", async ({
 
   await expect(serviceOrderHeading).toBeVisible();
 
-  const serviceOrderCard = page
-    .locator("article")
-    .filter({
-      has: serviceOrderHeading,
-    });
+  const serviceOrderCard = page.locator("article").filter({
+    has: serviceOrderHeading,
+  });
 
   await serviceOrderCard
     .getByRole("button", {
@@ -147,11 +132,9 @@ test("executa o fluxo completo com persistência real", async ({
 
   await expect(clientHeading).toBeVisible();
 
-  const clientCard = page
-    .locator("article")
-    .filter({
-      has: clientHeading,
-    });
+  const clientCard = page.locator("article").filter({
+    has: clientHeading,
+  });
 
   await clientCard
     .getByRole("button", {

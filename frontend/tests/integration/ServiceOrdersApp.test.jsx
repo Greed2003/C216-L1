@@ -3,12 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../../src/App";
-import {
-  createClient,
-  deleteClient,
-  listClients,
-  updateClient,
-} from "../../src/services/clients";
+import { listClients } from "../../src/services/clients";
 import {
   changeServiceOrderStatus,
   createServiceOrder,
