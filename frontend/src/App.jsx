@@ -1,36 +1,51 @@
 ﻿import { useCallback, useEffect, useState } from "react";
 
-import { EmptyState } from "./components/EmptyState";
 import { SummaryCard } from "./components/SummaryCard";
 import { ClientsView } from "./features/clients/ClientsView";
+import { ServiceOrdersView } from "./features/serviceOrders/ServiceOrdersView";
 import {
   createClient,
   deleteClient,
   listClients,
   updateClient,
 } from "./services/clients";
+import {
+  changeServiceOrderStatus,
+  createServiceOrder,
+  deleteServiceOrder,
+  listServiceOrders,
+  updateServiceOrder,
+} from "./services/serviceOrders";
 
 const navigationItems = [
   { id: "dashboard", label: "Visão geral" },
   { id: "clients", label: "Clientes" },
-  { id: "service-orders", label: "Ordens de serviço" },
+  {
+    id: "service-orders",
+    label: "Ordens de serviço",
+  },
 ];
 
-function getSummaryCards(clientCount) {
+function countOrdersByStatus(serviceOrders, status) {
+  return serviceOrders.filter((serviceOrder) => serviceOrder.status === status)
+    .length;
+}
+
+function getSummaryCards(clientCount, serviceOrders) {
   return [
     {
       label: "Ordens abertas",
-      value: 0,
+      value: countOrdersByStatus(serviceOrders, "aberta"),
       description: "Aguardando início do atendimento",
     },
     {
       label: "Em andamento",
-      value: 0,
+      value: countOrdersByStatus(serviceOrders, "em_andamento"),
       description: "Atendimentos em execução",
     },
     {
       label: "Concluídas",
-      value: 0,
+      value: countOrdersByStatus(serviceOrders, "concluida"),
       description: "Serviços finalizados",
     },
     {
@@ -41,8 +56,8 @@ function getSummaryCards(clientCount) {
   ];
 }
 
-function DashboardView({ clientCount }) {
-  const summaryCards = getSummaryCards(clientCount);
+function DashboardView({ clientCount, serviceOrders }) {
+  const summaryCards = getSummaryCards(clientCount, serviceOrders);
 
   return (
     <div className="space-y-8">
@@ -105,9 +120,14 @@ function DashboardView({ clientCount }) {
 
 export function App() {
   const [activeView, setActiveView] = useState("dashboard");
+
   const [clients, setClients] = useState([]);
   const [clientsLoading, setClientsLoading] = useState(true);
   const [clientsError, setClientsError] = useState("");
+
+  const [serviceOrders, setServiceOrders] = useState([]);
+  const [serviceOrdersLoading, setServiceOrdersLoading] = useState(true);
+  const [serviceOrdersError, setServiceOrdersError] = useState("");
 
   const loadClients = useCallback(async () => {
     setClientsLoading(true);
@@ -127,9 +147,29 @@ export function App() {
     }
   }, []);
 
+  const loadServiceOrders = useCallback(async () => {
+    setServiceOrdersLoading(true);
+    setServiceOrdersError("");
+
+    try {
+      const loadedOrders = await listServiceOrders();
+
+      setServiceOrders(loadedOrders);
+    } catch (error) {
+      setServiceOrdersError(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível carregar as ordens.",
+      );
+    } finally {
+      setServiceOrdersLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     void loadClients();
-  }, [loadClients]);
+    void loadServiceOrders();
+  }, [loadClients, loadServiceOrders]);
 
   async function handleCreateClient(data) {
     const createdClient = await createClient(data);
@@ -156,6 +196,48 @@ export function App() {
 
     setClients((currentClients) =>
       currentClients.filter((client) => client.id !== clientId),
+    );
+  }
+
+  async function handleCreateServiceOrder(data) {
+    const createdOrder = await createServiceOrder(data);
+
+    setServiceOrders((currentOrders) => [...currentOrders, createdOrder]);
+
+    return createdOrder;
+  }
+
+  async function handleUpdateServiceOrder(serviceOrderId, data) {
+    const updatedOrder = await updateServiceOrder(serviceOrderId, data);
+
+    setServiceOrders((currentOrders) =>
+      currentOrders.map((serviceOrder) =>
+        serviceOrder.id === serviceOrderId ? updatedOrder : serviceOrder,
+      ),
+    );
+
+    return updatedOrder;
+  }
+
+  async function handleChangeServiceOrderStatus(serviceOrderId, status) {
+    const updatedOrder = await changeServiceOrderStatus(serviceOrderId, status);
+
+    setServiceOrders((currentOrders) =>
+      currentOrders.map((serviceOrder) =>
+        serviceOrder.id === serviceOrderId ? updatedOrder : serviceOrder,
+      ),
+    );
+
+    return updatedOrder;
+  }
+
+  async function handleDeleteServiceOrder(serviceOrderId) {
+    await deleteServiceOrder(serviceOrderId);
+
+    setServiceOrders((currentOrders) =>
+      currentOrders.filter(
+        (serviceOrder) => serviceOrder.id !== serviceOrderId,
+      ),
     );
   }
 
@@ -202,7 +284,10 @@ export function App() {
 
       <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
         {activeView === "dashboard" && (
-          <DashboardView clientCount={clients.length} />
+          <DashboardView
+            clientCount={clients.length}
+            serviceOrders={serviceOrders}
+          />
         )}
 
         {activeView === "clients" && (
@@ -218,9 +303,16 @@ export function App() {
         )}
 
         {activeView === "service-orders" && (
-          <EmptyState
-            title="Nenhuma ordem carregada"
-            description="As ordens de serviço serão exibidas aqui após a integração com o backend."
+          <ServiceOrdersView
+            serviceOrders={serviceOrders}
+            clients={clients}
+            isLoading={serviceOrdersLoading}
+            loadError={serviceOrdersError}
+            onReload={loadServiceOrders}
+            onCreate={handleCreateServiceOrder}
+            onUpdate={handleUpdateServiceOrder}
+            onDelete={handleDeleteServiceOrder}
+            onChangeStatus={handleChangeServiceOrderStatus}
           />
         )}
       </main>
