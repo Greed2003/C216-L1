@@ -1,18 +1,18 @@
-# Sistema de Gestão de Ordens de Serviço
+# Sistema de GestÃ£o de Ordens de ServiÃ§o
 
-Projeto Final da disciplina C216 — Sistemas Distribuídos.
+Projeto Final da disciplina C216 â€” Sistemas DistribuÃ­dos.
 
 ## Objetivo
 
-Desenvolver uma aplicação web full-stack para cadastrar clientes e controlar ordens de serviço durante todo o atendimento.
+Desenvolver uma aplicaÃ§Ã£o web full-stack para cadastrar clientes e controlar ordens de serviÃ§o durante todo o atendimento.
 
 O sistema centraliza os dados dos clientes, permite acompanhar cada ordem, definir prioridade, alterar o status e consultar os atendimentos por filtros.
 
 ## Problema
 
-O acompanhamento de ordens de serviço por anotações ou planilhas pode dificultar a consulta dos atendimentos, a identificação de serviços pendentes e o acompanhamento do histórico.
+O acompanhamento de ordens de serviÃ§o por anotaÃ§Ãµes ou planilhas pode dificultar a consulta dos atendimentos, a identificaÃ§Ã£o de serviÃ§os pendentes e o acompanhamento do histÃ³rico.
 
-A aplicação reúne essas informações em um único sistema com persistência em PostgreSQL.
+A aplicaÃ§Ã£o reÃºne essas informaÃ§Ãµes em um Ãºnico sistema com persistÃªncia em PostgreSQL.
 
 ## Funcionalidades
 
@@ -20,40 +20,40 @@ A aplicação reúne essas informações em um único sistema com persistência 
 
 - Cadastro de clientes.
 - Consulta de clientes.
-- Edição de nome, e-mail e telefone.
-- Exclusão de clientes.
-- Validação de e-mail.
+- EdiÃ§Ã£o de nome, e-mail e telefone.
+- ExclusÃ£o de clientes.
+- ValidaÃ§Ã£o de e-mail.
 - Bloqueio de e-mail duplicado.
-- Bloqueio da exclusão quando o cliente possui ordens ativas.
+- Bloqueio da exclusÃ£o quando o cliente possui ordens ativas.
 
-### Ordens de serviço
+### Ordens de serviÃ§o
 
 - Cadastro de ordens relacionadas a um cliente.
 - Consulta e listagem.
-- Edição de título, descrição e prioridade.
-- Exclusão.
-- Prioridades baixa, média e alta.
+- EdiÃ§Ã£o de tÃ­tulo, descriÃ§Ã£o e prioridade.
+- ExclusÃ£o.
+- Prioridades baixa, mÃ©dia e alta.
 - Filtros por cliente, status e prioridade.
 - Data de abertura.
-- Data automática de conclusão.
+- Data automÃ¡tica de conclusÃ£o.
 - Resumo das ordens no painel principal.
 
 ### Fluxo de status
 
-Toda ordem nova começa como `aberta`.
+Toda ordem nova comeÃ§a como `aberta`.
 
-Transições permitidas:
+TransiÃ§Ãµes permitidas:
 
-- `aberta → em_andamento`
-- `aberta → cancelada`
-- `em_andamento → concluida`
-- `em_andamento → cancelada`
+- `aberta â†’ em_andamento`
+- `aberta â†’ cancelada`
+- `em_andamento â†’ concluida`
+- `em_andamento â†’ cancelada`
 
-Ordens concluídas ou canceladas são consideradas encerradas.
+Ordens concluÃ­das ou canceladas sÃ£o consideradas encerradas.
 
 ## Arquitetura
 
-A aplicação é dividida em três serviços:
+A aplicaÃ§Ã£o Ã© dividida em trÃªs serviÃ§os:
 
 - Frontend React.
 - API FastAPI.
@@ -61,9 +61,9 @@ A aplicação é dividida em três serviços:
 
 Fluxo principal:
 
-`React → FastAPI → PostgreSQL`
+`React â†’ FastAPI â†’ PostgreSQL`
 
-O backend mantém a separação entre:
+O backend mantÃ©m a separaÃ§Ã£o entre:
 
 - routes
 - services
@@ -103,39 +103,39 @@ O backend mantém a separação entre:
 
 ```text
 C216-L1/
-├── .github/
-│   └── workflows/
-├── backend/
-│   ├── alembic/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── models/
-│   │   ├── repositories/
-│   │   ├── schemas/
-│   │   └── services/
-│   ├── tests/
-│   └── Dockerfile
-├── frontend/
-│   ├── src/
-│   ├── tests/
-│   │   ├── unit/
-│   │   ├── integration/
-│   │   └── e2e/
-│   └── Dockerfile
-├── docs/
-├── .env.example
-├── compose.yaml
-├── Makefile
-└── README.md
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ alembic/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”œâ”€â”€ core/
+â”‚   â”‚   â”œâ”€â”€ database/
+â”‚   â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”œâ”€â”€ repositories/
+â”‚   â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â””â”€â”€ services/
+â”‚   â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ Dockerfile
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ tests/
+â”‚   â”‚   â”œâ”€â”€ unit/
+â”‚   â”‚   â”œâ”€â”€ integration/
+â”‚   â”‚   â””â”€â”€ e2e/
+â”‚   â””â”€â”€ Dockerfile
+â”œâ”€â”€ docs/
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ compose.yaml
+â”œâ”€â”€ Makefile
+â””â”€â”€ README.md
 ```
 
-## Variáveis de ambiente
+## VariÃ¡veis de ambiente
 
-O arquivo `.env.example` contém as variáveis necessárias para execução.
+O arquivo `.env.example` contÃ©m as variÃ¡veis necessÃ¡rias para execuÃ§Ã£o.
 
-Principais variáveis:
+Principais variÃ¡veis:
 
 ```text
 POSTGRES_DB
@@ -149,9 +149,9 @@ CORS_ORIGINS
 VITE_API_URL
 ```
 
-Segredos reais não devem ser versionados.
+Segredos reais nÃ£o devem ser versionados.
 
-## Execução com Docker
+## ExecuÃ§Ã£o com Docker
 
 ```bash
 make up-build
@@ -175,7 +175,7 @@ Encerrar:
 make down
 ```
 
-## Endereços
+## EndereÃ§os
 
 Frontend: `http://127.0.0.1:5173`
 
@@ -185,11 +185,11 @@ Swagger: `http://127.0.0.1:8000/docs`
 
 Health check: `http://127.0.0.1:8000/health`
 
-## Banco de dados e migrações
+## Banco de dados e migraÃ§Ãµes
 
-As migrações são realizadas com Alembic e são aplicadas automaticamente ao iniciar a API pelo Docker Compose.
+As migraÃ§Ãµes sÃ£o realizadas com Alembic e sÃ£o aplicadas automaticamente ao iniciar a API pelo Docker Compose.
 
-Também podem ser executadas manualmente:
+TambÃ©m podem ser executadas manualmente:
 
 ```bash
 make db-upgrade
@@ -243,26 +243,26 @@ make e2e
 O teste E2E valida o fluxo real com frontend, API e PostgreSQL:
 
 1. cadastro de cliente;
-2. persistência após recarregar a página;
+2. persistÃªncia apÃ³s recarregar a pÃ¡gina;
 3. cadastro de ordem;
-4. persistência da ordem;
-5. início do atendimento;
-6. conclusão;
-7. data de conclusão;
-8. exclusão da ordem;
-9. exclusão do cliente.
+4. persistÃªncia da ordem;
+5. inÃ­cio do atendimento;
+6. conclusÃ£o;
+7. data de conclusÃ£o;
+8. exclusÃ£o da ordem;
+9. exclusÃ£o do cliente.
 
-## Validação completa
+## ValidaÃ§Ã£o completa
 
 ```bash
 make check-all
 ```
 
-Esse comando executa validação do Compose, Ruff, Pytest, Biome, Vitest, build do frontend e Playwright E2E.
+Esse comando executa validaÃ§Ã£o do Compose, Ruff, Pytest, Biome, Vitest, build do frontend e Playwright E2E.
 
-## Integração contínua
+## IntegraÃ§Ã£o contÃ­nua
 
-O projeto possui GitHub Actions com três jobs:
+O projeto possui GitHub Actions com trÃªs jobs:
 
 ```text
 Backend
@@ -270,20 +270,20 @@ Frontend
 E2E Full-stack
 ```
 
-O workflow é executado na branch `projeto-final` e em Pull Requests para `main`.
+O workflow Ã© executado na branch `projeto-final` e em Pull Requests para `main`.
 
-## Histórico de desenvolvimento
+## HistÃ³rico de desenvolvimento
 
-O projeto foi desenvolvido na branch `projeto-final`, com commits progressivos para domínio, backend, banco de dados, models, schemas, repositórios, regras de negócio, rotas, frontend, integração HTTP, Docker, Makefile, testes, CI e E2E.
+O projeto foi desenvolvido na branch `projeto-final`, com commits progressivos para domÃ­nio, backend, banco de dados, models, schemas, repositÃ³rios, regras de negÃ³cio, rotas, frontend, integraÃ§Ã£o HTTP, Docker, Makefile, testes, CI e E2E.
 
-## Vídeo demonstrativo
+## VÃ­deo demonstrativo
 
-Link do vídeo:
+Link do vÃ­deo:
 
-`ADICIONAR_LINK_DO_VIDEO`
+https://youtu.be/vbOgETyW4sQ
 
 ## Autor
 
 Igor Nogueira Olivio
 
-C216 — Sistemas Distribuídos
+C216 â€” Sistemas DistribuÃ­dos
